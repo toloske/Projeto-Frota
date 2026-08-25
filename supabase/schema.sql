@@ -83,10 +83,8 @@ create table if not exists public.veiculos (
   operacao              text not null
                         check (operacao in ('Mercado Livre', 'Casas Bahia')),
   svc                   text,                        -- código do serviço/rota
-  status_atual          text not null default 'Operando'
-                        check (status_atual in (
-                          'Operando', 'Manutenção', 'Parado', 'Baixado', 'Sinistro', 'Indisponível'
-                        )),
+  status_atual          text not null default 'Operando', -- vocabulário livre (definido pela operação, não fixo em enum)
+  categoria_veiculo     text,                        -- VUC, TRUCK, TOCO, VAN, UTILITÁRIO... (categoria/config do veículo)
   marca                 text,
   tipo_proprio_locado   text check (tipo_proprio_locado in ('Próprio', 'Locado')),
   eletrico_combustao    text check (eletrico_combustao in ('Elétrico', 'Combustão', 'Híbrido')),
@@ -95,8 +93,8 @@ create table if not exists public.veiculos (
   locadora               text,                        -- preenchido quando tipo_proprio_locado = 'Locado'
   seguros                text,                        -- apólice / seguradora
   preventiva_corretiva   text,                        -- observações do plano de manutenção
-  chassi                 text unique,
-  renavam                text unique,
+  chassi                 text,                        -- sem unique: planilha de origem tem alguns duplicados/legado
+  renavam                text,
   ano                    integer,
   data_ultimo_bip        timestamptz,                 -- última comunicação/telemetria (Geotab / rotas)
   created_at             timestamptz not null default now(),

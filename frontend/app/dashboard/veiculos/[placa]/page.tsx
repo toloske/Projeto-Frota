@@ -65,6 +65,7 @@ function VeiculoInfoCard({ veiculo }: { veiculo: Veiculo }) {
     ['Operação', veiculo.operacao],
     ['SVC', veiculo.svc],
     ['Marca / Modelo', [veiculo.marca, veiculo.modelo].filter(Boolean).join(' ') || null],
+    ['Categoria', veiculo.categoria_veiculo],
     ['Tipo', veiculo.tipo_proprio_locado],
     ['Locadora', veiculo.locadora],
     ['Combustível', [veiculo.eletrico_combustao, veiculo.tipo_combustivel].filter(Boolean).join(' · ') || null],

@@ -37,7 +37,7 @@ export function CasasBahiaUpload() {
 
     for (const row of rows) {
       const update: Partial<Veiculo> = {};
-      if (row.status_atual) update.status_atual = row.status_atual as Veiculo['status_atual'];
+      if (row.status_atual) update.status_atual = row.status_atual;
       if (row.svc) update.svc = row.svc;
       if (row.data_ultimo_bip) update.data_ultimo_bip = row.data_ultimo_bip;
 

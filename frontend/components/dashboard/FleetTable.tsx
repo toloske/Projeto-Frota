@@ -42,6 +42,11 @@ export function FleetTable() {
     [veiculos]
   );
 
+  const statusOptions = useMemo(
+    () => Array.from(new Set(veiculos.map((v) => v.status_atual).filter((s): s is string => !!s))).sort(),
+    [veiculos]
+  );
+
   const filtered = useMemo(() => {
     const busca = filters.busca.trim().toLowerCase();
     return veiculos.filter((v) => {
@@ -62,7 +67,7 @@ export function FleetTable() {
 
   return (
     <div className="space-y-4">
-      <FleetFilters filters={filters} onChange={setFilters} locadoras={locadoras} />
+      <FleetFilters filters={filters} onChange={setFilters} locadoras={locadoras} statusOptions={statusOptions} />
 
       <div className="flex items-center justify-between text-sm text-slate-500">
         <span>

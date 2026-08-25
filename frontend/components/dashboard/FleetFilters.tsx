@@ -10,7 +10,6 @@ export interface FiltersState {
   diasSemBipar: string;
 }
 
-export const STATUS_OPTIONS = ['Operando', 'Manutenção', 'Parado', 'Baixado', 'Sinistro', 'Indisponível'];
 export const OPERACAO_OPTIONS = ['Mercado Livre', 'Casas Bahia'];
 export const DIAS_SEM_BIPAR_OPTIONS = [
   { label: 'Qualquer período', value: '' },
@@ -24,10 +23,12 @@ export function FleetFilters({
   filters,
   onChange,
   locadoras,
+  statusOptions,
 }: {
   filters: FiltersState;
   onChange: (next: FiltersState) => void;
   locadoras: string[];
+  statusOptions: string[];
 }) {
   function set<K extends keyof FiltersState>(key: K, value: FiltersState[K]) {
     onChange({ ...filters, [key]: value });
@@ -44,7 +45,7 @@ export function FleetFilters({
 
       <Select value={filters.status} onChange={(e) => set('status', e.target.value)}>
         <option value="">Todos os status</option>
-        {STATUS_OPTIONS.map((s) => (
+        {statusOptions.map((s) => (
           <option key={s} value={s}>
             {s}
           </option>

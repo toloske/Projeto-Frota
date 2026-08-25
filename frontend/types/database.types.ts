@@ -2,13 +2,8 @@
 // Para manter isso 100% sincronizado com o banco, gere via Supabase CLI:
 //   npx supabase gen types typescript --project-id SEU_PROJECT_ID > types/database.types.ts
 
-export type StatusVeiculo =
-  | 'Operando'
-  | 'Manutenção'
-  | 'Parado'
-  | 'Baixado'
-  | 'Sinistro'
-  | 'Indisponível';
+// Vocabulário livre, definido pela operação (não é um enum fixo no banco).
+export type StatusVeiculo = string;
 
 export type Operacao = 'Mercado Livre' | 'Casas Bahia';
 export type TipoProprioLocado = 'Próprio' | 'Locado';
@@ -33,6 +28,7 @@ export type Veiculo = {
   operacao: Operacao;
   svc: string | null;
   status_atual: StatusVeiculo;
+  categoria_veiculo: string | null;
   marca: string | null;
   tipo_proprio_locado: TipoProprioLocado | null;
   eletrico_combustao: EletricoCombustao | null;
