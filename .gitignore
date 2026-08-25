@@ -1,0 +1,80 @@
+# ==============================
+# Segredos / Variáveis de ambiente
+# ==============================
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+**/.env
+**/.env.local
+!.env.example
+!**/.env.example
+
+# Credenciais específicas de integrações
+**/geotab_credentials.json
+**/vecfleet_credentials.json
+*.pem
+*.key
+
+# ==============================
+# Node / Next.js (frontend)
+# ==============================
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/dist/
+frontend/.vercel/
+frontend/next-env.d.ts
+frontend/*.tsbuildinfo
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/.pnpm-debug.log*
+node_modules/
+.next/
+.vercel/
+
+# ==============================
+# Python (workers)
+# ==============================
+workers/venv/
+workers/.venv/
+workers/__pycache__/
+workers/**/__pycache__/
+workers/*.pyc
+workers/.pytest_cache/
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Selenium / webdriver
+workers/drivers/
+**/geckodriver.log
+**/chromedriver.log
+
+# ==============================
+# Supabase CLI local
+# ==============================
+supabase/.branches/
+supabase/.temp/
+
+# ==============================
+# Claude Code (local)
+# ==============================
+.claude/
+
+# ==============================
+# Sistema Operacional / IDE
+# ==============================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.log
+logs/
