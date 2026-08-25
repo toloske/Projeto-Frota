@@ -47,7 +47,19 @@ def build_driver() -> webdriver.Chrome:
     options.add_argument("--disable-dev-shm-usage")
     options.add_argument("--window-size=1400,1000")
 
-    service = Service(ChromeDriverManager().install())
+    # Em contêiner (Railway/Docker) o Chromium e o chromedriver já vêm
+    # instalados pelo sistema (ver workers/Dockerfile) - usamos os caminhos
+    # fixos via env var. Em desenvolvimento local (sem essas envs), caímos
+    # para o webdriver-manager, que baixa o driver certo automaticamente.
+    chrome_bin = get_env("CHROME_BIN", required=False)
+    chromedriver_path = get_env("CHROMEDRIVER_PATH", required=False)
+
+    if chrome_bin and chromedriver_path:
+        options.binary_location = chrome_bin
+        service = Service(chromedriver_path)
+    else:
+        service = Service(ChromeDriverManager().install())
+
     return webdriver.Chrome(service=service, options=options)
 
 
